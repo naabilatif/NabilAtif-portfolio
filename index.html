@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nabil Atif — Full-Stack Software Developer</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Nabil Atif, Full-Stack Software Developer specializing in JavaScript, Java, C, C++, SQL, PHP, Python, React, Node.js, Next.js, HTML, and CSS."
+    />
+    <meta property="og:title" content="Nabil Atif — Full-Stack Software Developer" />
+    <meta
+      property="og:description"
+      content="Personal portfolio of Nabil Atif, Full-Stack Software Developer specializing in JavaScript, Java, C, C++, SQL, PHP, Python, React, Node.js, Next.js, HTML, and CSS."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat+Brush&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var urlAgents = params.get('agents');
+          var stored = window.localStorage.getItem('portfolio_agents');
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var tourActive = window.sessionStorage.getItem('portfolio_tour') === '1';
+
+          var enabled;
+          if (urlAgents === 'on') {
+            enabled = true;
+            window.localStorage.setItem('portfolio_agents', 'on');
+          } else if (urlAgents === 'off') {
+            enabled = false;
+            window.localStorage.setItem('portfolio_agents', 'off');
+          } else if (tourActive) {
+            enabled = true;
+          } else if (stored === 'on') {
+            enabled = true;
+          } else if (stored === 'off') {
+            enabled = false;
+          } else {
+            enabled = !reduced;
+          }
+
+          if (enabled) {
+            document.documentElement.classList.add('build-mode');
+            document.documentElement.dataset.agentsInit = 'on';
+          } else {
+            document.documentElement.dataset.agentsInit = 'off';
+          }
+        } catch (e) {
+          document.documentElement.classList.add('build-mode');
+          document.documentElement.dataset.agentsInit = 'on';
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-[#ff3b2f] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

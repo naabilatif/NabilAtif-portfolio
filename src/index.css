@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-brush: "Caveat Brush", cursive;
+  --color-accent: #ff3b2f;
+}
+
+@layer base {
+  html {
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    overflow-x: hidden;
+  }
+}
+
+/* Signature Build Mode: hide unbuilt elements before first paint to avoid FOUC */
+html.build-mode [data-build]:not([data-built="true"]) {
+  visibility: hidden !important;
+}
+
+/* Hero metallic PORTFOLIO text with slow sweeping light sheen */
+.portfolio-wordmark {
+  background-image: linear-gradient(
+    180deg,
+    #ff3b2f 0%,
+    #d62419 36%,
+    #3d0b08 72%,
+    #09090b 98%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  position: relative;
+}
+
+.portfolio-wordmark-sheen {
+  background-image: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(255, 165, 158, 0.35) 52%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: portfolio-sheen 7.5s ease-in-out infinite;
+}
+
+@keyframes portfolio-sheen {
+  0% {
+    background-position: 160% 0;
+  }
+  55%,
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* Marquee animation (left to right, pauses on hover) */
+@keyframes marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+/* Robot cursor micro-animations */
+@keyframes led-blink {
+  0%,
+  44%,
+  52%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes antenna-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+.robot-led {
+  animation: led-blink 2.8s infinite;
+}
+
+.robot-antenna {
+  transform-origin: center;
+  animation: antenna-pulse 1.6s ease-in-out infinite;
+}
+
+/* Build reveal keyframes */
+@keyframes build-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes build-wipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+.build-anim-pop {
+  animation: build-pop 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.build-anim-wipe {
+  animation: build-wipe 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Headshot seamless bottom fade into dark canvas */
+.headshot-mask {
+  -webkit-mask-image: linear-gradient(to bottom, black 64%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 64%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-wordmark-sheen {
+    animation: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
